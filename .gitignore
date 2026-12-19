@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Godot
+.godot/
+.import/
+
+# Godot C# / .NET generated files
+.mono/
+bin/
+obj/
+*.csproj
+*.sln
+*.sln.DotSettings.user
