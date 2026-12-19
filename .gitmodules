@@ -1,0 +1,3 @@
+[submodule "mvp"]
+	path = mvp
+	url = https://github.com/xbarrufet/ezio
