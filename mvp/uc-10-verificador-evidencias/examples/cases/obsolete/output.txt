@@ -1,0 +1,12 @@
+EJEMPLO ILUSTRATIVO (UC-10): salida esperada, NO ejecutada.
+
+$ ezio verify verify-pilot
+[ezio] verify verify-pilot  (estado a archivar: 7d8e9f0)
+  V1  evidence/V1-001.json  passed, pero OBSOLETA
+        commit probado:  f1e2d3c
+        estado a archivar: 7d8e9f0
+        cambios desde entonces fuera del Change:
+          M game/scripts/movement/jump_rules.gd
+[ezio] BLOQUEADO: V1: evidencia obsoleta. Vuelve a ejecutar `ezio validate verify-pilot --level V1`.
+$ echo $?
+12

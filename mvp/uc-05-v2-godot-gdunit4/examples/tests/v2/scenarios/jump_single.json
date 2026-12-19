@@ -1,0 +1,30 @@
+{
+  "_nota": "EJEMPLO ILUSTRATIVO (UC-05). Ruta en el juego: tests/v2/scenarios/jump_single.json. Formato inventado para el spike; no es un formato de OpenSpec ni de GdUnit4.",
+  "scenario": "jump_single",
+  "description": "El personaje salta una vez y vuelve al suelo",
+  "scene": "res://tests/scenes/jump_arena.tscn",
+  "initial": { "jumps_used": 0, "on_floor": true },
+  "delta_ms": 16,
+  "tolerance": 0.01,
+  "steps": [
+    {
+      "name": "estado inicial",
+      "action": null,
+      "frames": 2,
+      "expect": { "on_floor": true, "jumps_used": 0 }
+    },
+    {
+      "name": "pulsar salto",
+      "action": "jump",
+      "frames": 4,
+      "expect": { "on_floor": false, "jumps_used": 1, "vertical_velocity_sign": "positive" }
+    },
+    {
+      "name": "aterrizar",
+      "action": null,
+      "wait_signal": "landed",
+      "timeout_ms": 3000,
+      "expect": { "on_floor": true, "jumps_used": 0 }
+    }
+  ]
+}

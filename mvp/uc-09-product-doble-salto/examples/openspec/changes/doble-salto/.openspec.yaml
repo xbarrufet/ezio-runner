@@ -1,0 +1,12 @@
+# EJEMPLO ILUSTRATIVO (UC-09). Ruta en el juego: openspec/changes/doble-salto/.openspec.yaml
+# Lo crea `ezio change start doble-salto --workflow product --origin doble-impulso` desde main
+# (la CLI mapea product -> ezio-product desde UC-06). Claves verificadas en OpenSpec 2.4.0:
+# schema, created, goal. Todo lo de Ezio va bajo el prefijo x-.
+schema: ezio-product
+created: 2027-01-12
+goal: Permitir un unico impulso adicional en el aire, rechazar el tercer salto y restablecer los saltos al aterrizar.
+x-ezio:
+  workflow: product
+  branch: change/doble-salto
+  base_revision: b7c8d9e   # main tras integrar add-camera-look-ahead (UC-04), no la rama del prototipo
+  origin: doble-impulso

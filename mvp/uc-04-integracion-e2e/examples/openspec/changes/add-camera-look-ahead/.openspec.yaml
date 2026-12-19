@@ -1,0 +1,11 @@
+# EJEMPLO ILUSTRATIVO (UC-04). Ruta en el juego: openspec/changes/add-camera-look-ahead/.openspec.yaml
+# Lo crea `ezio change start add-camera-look-ahead --workflow product` desde `main`.
+# En E0 la CLI no tiene --origin (llega en UC-06): x-ezio.origin se anade a mano.
+schema: spec-driven
+created: 2026-12-19
+goal: Hacer que la camara anticipe el avance del personaje sin perderlo de vista.
+x-ezio:
+  workflow: product
+  branch: change/add-camera-look-ahead
+  base_revision: a1b2c3d
+  origin: try-camera

@@ -1,0 +1,11 @@
+# EJEMPLO ILUSTRATIVO (UC-04). Ruta en el juego: openspec/changes/try-camera/.openspec.yaml
+# Lo crea `ezio change start try-camera --workflow prototype` (delegando en `openspec new change`).
+# En E0 el esquema es spec-driven; por eso hace falta skip_specs: true (Prototype sin specs).
+schema: spec-driven
+created: 2026-12-18
+goal: Comprobar si una camara que anticipa el avance se siente mejor que la camara fija.
+skip_specs: true
+x-ezio:
+  workflow: prototype
+  branch: change/try-camera
+  base_revision: a1b2c3d

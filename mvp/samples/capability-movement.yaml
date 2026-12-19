@@ -1,0 +1,38 @@
+schema_version: "0.1"
+id: CAP-MOVEMENT
+name: Movimiento del personaje
+version: 1
+status: active
+design_refs:
+  - GDD-MOVEMENT-001
+depends_on: []
+
+requirements:
+  - id: REQ-MOV-001
+    statement: El personaje se desplaza según las entradas de movimiento.
+    validation: [V1, V2]
+    owner: gameplay
+    status: accepted
+
+  - id: REQ-MOV-002
+    statement: El personaje puede iniciar un salto desde el suelo.
+    validation: [V1, V2]
+    owner: gameplay
+    status: accepted
+
+  - id: REQ-MOV-003
+    statement: Al aterrizar se recuperan los saltos disponibles.
+    validation: [V1, V2]
+    owner: gameplay
+    status: accepted
+
+implementation:
+  world:
+    - requirements: [REQ-MOV-001, REQ-MOV-002, REQ-MOV-003]
+      paths: [game/world/player/movement.gd]
+  data:
+    - requirements: [REQ-MOV-001, REQ-MOV-002]
+      paths: [data/player/movement_config.tres]
+  tests:
+    - requirements: [REQ-MOV-001, REQ-MOV-002, REQ-MOV-003]
+      paths: [tests/player/test_movement.gd]

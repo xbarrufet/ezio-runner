@@ -1,0 +1,48 @@
+schema_version: "0.1"
+change: CHG-004
+execution_policy:
+  order: sequential
+  max_active_implementation_tasks: 1
+
+tasks:
+  - id: T001
+    title: Actualizar la intención del GDD
+    kind: design
+    status: pending
+    targets: [GDD-MOVEMENT-001]
+    acceptance_criteria:
+      - El GDD explica el propósito del segundo salto.
+      - La propuesta no contradice el control aéreo aceptado.
+    validation: [V3]
+
+  - id: T002
+    title: Implementar la regla del doble salto
+    kind: gameplay
+    status: pending
+    targets: [CAP-MOVEMENT, REQ-MOV-004]
+    acceptance_criteria:
+      - La segunda pulsación produce un impulso adicional.
+      - La tercera pulsación no produce otro impulso.
+      - El aterrizaje restablece los saltos disponibles.
+    validation: [V1, V2]
+
+  - id: T003
+    title: Revisar la presentación del salto
+    kind: presentation
+    status: pending
+    targets: [PLAYER-001, PLAYER-ANIM-JUMP]
+    acceptance_criteria:
+      - El segundo salto tiene feedback observable.
+      - El feedback no altera la regla del mundo.
+    validation: [V2, V3]
+
+  - id: T004
+    title: Ejecutar regresiones de movimiento
+    kind: regression
+    status: pending
+    targets: [REQ-MOV-001, REQ-MOV-002, REQ-MOV-003]
+    acceptance_criteria:
+      - El movimiento lateral existente sigue funcionando.
+      - El salto desde el suelo sigue funcionando.
+      - La recuperación tras aterrizar sigue funcionando.
+    validation: [V1, V2]

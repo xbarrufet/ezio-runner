@@ -1,0 +1,44 @@
+# EJEMPLO ILUSTRATIVO (UC-01). Ruta en el juego: openspec/config.yaml
+# Claves verificadas en OpenSpec 2.4.0: schema, context, rules, operations.apply/archive.guidance.
+# Las guias son consejos aditivos para el agente; OpenSpec no las comprueba.
+# El bloque `lifecycle` NO esta aqui: se anade en UC-02 (S7a) y UC-04 (S7b).
+schema: spec-driven
+
+context: |
+  Proyecto: Pochili Runner, juego de plataformas con avance automático.
+  Motor: Godot 4, lenguaje GDScript.
+  Arquitectura: el mundo (reglas, estado) calcula y la vista representa;
+  la vista nunca decide reglas. Los datos de ajuste viven en game/data
+  (Resources .tres), nunca como cifras sueltas en el codigo.
+  GDD en docs/gdd/: describe intención y sensación, sin cifras ni
+  comportamiento verificable. Lo verificable vive en openspec/specs.
+  Idioma de la documentacion: español. Requisitos con SHALL o MUST.
+
+rules:
+  proposal:
+    - Indicar si el Change es Product o Prototype y por que.
+    - Describir el cambio en terminos de comportamiento observable.
+  specs:
+    - Cada requisito lleva SHALL o MUST y al menos un escenario WHEN / THEN.
+    - Un MODIFIED incluye el texto completo del requisito.
+    - No poner cifras de ajuste en la spec si viven en game/data.
+  tasks:
+    - Cada tarea indica como se verifica.
+    - Tareas pequeñas, una sola intención por tarea.
+    - Incluir validation.md y, si cambia el GDD, gdd-delta.md.
+  design:
+    - Respetar la separacion mundo calcula / vista representa.
+
+operations:
+  apply:
+    guidance:
+      - Trabajar una sola tarea cada vez.
+      - Comprobar los criterios de la tarea antes de marcarla.
+      - "Hacer un commit por tarea con el formato `<change>/<n>: titulo`."
+      - Parar y reportar al terminar la tarea; no encadenar la siguiente.
+      - No aceptar ni archivar el Change: lo decide una persona.
+  archive:
+    guidance:
+      - No archivar sin decision.md firmado por una persona (campo Responsable).
+      - "`openspec archive` consolida el delta de specs en openspec/specs."
+      - Aplicar el delta del GDD solo al archivar un Product aceptado, nunca en un Prototype.

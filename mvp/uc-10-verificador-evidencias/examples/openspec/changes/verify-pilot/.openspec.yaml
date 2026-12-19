@@ -1,0 +1,10 @@
+# EJEMPLO ILUSTRATIVO (UC-10). Ruta en el juego: openspec/changes/verify-pilot/.openspec.yaml
+# Change del piloto del verificador (nombre no canonico). Product pequeño, sin cambio de comportamiento.
+schema: ezio-product
+created: 2027-02-02
+goal: Provocar un fallo controlado para comprobar que el verificador bloquea evidencias fallidas, ausentes y obsoletas.
+skip_specs: true   # inferido: skip_specs con esquema propio, validar con `openspec validate`
+x-ezio:
+  workflow: product
+  branch: change/verify-pilot
+  base_revision: c9d0e1f

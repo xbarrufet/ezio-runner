@@ -1,0 +1,22 @@
+schema_version: "0.1"
+generated_by: godot-atlas-adapter
+metadata_source: ezio
+
+# Las rutas y tipos técnicos se descubren en Godot.
+# Este fichero solo contiene significado semántico que el motor no conoce.
+entries:
+  - id: PLAYER-001
+    source_ref: res://game/world/player/player.tscn
+    role: playable_character
+    status: active
+    capabilities: [CAP-MOVEMENT]
+    introduced_by: CHG-001
+    related_assets:
+      - PLAYER-ANIM-JUMP
+
+  - id: PLAYER-ANIM-JUMP
+    source_ref: res://game/presentation/player/jump_animation.tres
+    role: gameplay_feedback
+    status: active
+    capabilities: [CAP-MOVEMENT]
+    introduced_by: CHG-001

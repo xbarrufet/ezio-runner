@@ -1,0 +1,16 @@
+EJEMPLO ILUSTRATIVO (UC-10): salida esperada, NO ejecutada.
+
+$ ezio validate verify-pilot --level V1
+[ezio] change=verify-pilot rama=change/verify-pilot commit=0a1b2c3 arbol=limpio
+[ezio] build ... ok (7.7 s)
+[ezio] test  ... FALLO exit 100 (9.5 s)
+[ezio] evidencia escrita: openspec/changes/verify-pilot/evidence/V1-002.json (failed)
+$ echo $?
+10
+
+$ ezio verify verify-pilot
+[ezio] verify verify-pilot  (estado a archivar: 0a1b2c3)
+  V1  evidence/V1-002.json  FALLIDA (test: exit 100)
+[ezio] BLOQUEADO: V1: evidencia fallida
+$ echo $?
+10

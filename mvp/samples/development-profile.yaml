@@ -1,0 +1,38 @@
+schema_version: "0.1"
+id: DEVELOPMENT-POCHILI-LEARNING
+name: Learning pilot
+
+team:
+  size: 1
+  roles:
+    developer: human
+    agent: codex
+
+autonomy:
+  mode: collaborative
+  approve_scope: true
+  approve_plan: true
+  approve_architecture_changes: true
+  approve_gameplay: true
+  approve_each_task: false
+
+workflow:
+  allowed: [prototype, product]
+  one_active_task: true
+  prototype_requires_reconcile: true
+  product_requires_human_approval_when: [V3]
+
+validation:
+  technical: V1
+  runtime: V2
+  human_gameplay: V3
+  missing_required_evidence: blocks_acceptance
+
+git:
+  commit_strategy: per_change
+  record_base_revision: true
+  inspect_worktree_before_acceptance: true
+
+assets:
+  placeholders_allowed: true
+  licensing_review_required: false

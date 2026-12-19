@@ -1,0 +1,35 @@
+# EJEMPLO ILUSTRATIVO (UC-12, exportado de UC-06). BOCETO: campos verificados en OpenSpec 2.4.0
+# (name, version, description, artifacts[{id, generates, description, template, instruction, requires}], apply),
+# contenido inventado. Validar con `openspec schema validate`.
+name: ezio-prototype
+version: 1
+description: Experimento con hipotesis medible. Sin specs; termina en una decision humana.
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Peticion, hipotesis medible, alcance, exclusiones y criterio de decision.
+    template: proposal.md
+    instruction: Redacta la hipotesis de forma medible y el criterio de decision antes de planificar.
+    requires: []
+  - id: tasks
+    generates: tasks.md
+    description: Tareas pequeñas y verificables de la variante.
+    template: tasks.md
+    instruction: Incluye la variante controlada por datos y el selector de la build de playtest.
+    requires: [proposal]
+  - id: validation
+    generates: validation.md
+    description: Entradas V1 manual y V3; V2 con justificacion si no aplica.
+    template: validation.md
+    instruction: Una fila por nivel; V2 "no aplica" lleva justificacion.
+    requires: [tasks]
+  - id: decision
+    generates: decision.md
+    description: Decision firmada por una persona; con promote incluye el Traspaso a Product.
+    template: decision.md
+    instruction: No firmes tu mismo. Con promote, rellena la seccion Traspaso a Product.
+    requires: [validation]
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: Ejecuta una sola tarea, comprueba sus criterios, haz commit y para.

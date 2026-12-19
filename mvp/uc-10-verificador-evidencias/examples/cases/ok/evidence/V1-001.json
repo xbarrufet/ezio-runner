@@ -1,0 +1,14 @@
+{
+  "_nota": "EJEMPLO ILUSTRATIVO (UC-10). Caso correcto: escrito por `ezio validate verify-pilot --level V1` (salida sin ejecutar).",
+  "schema_version": 1,
+  "change": "verify-pilot",
+  "level": "V1",
+  "commands": [
+    { "id": "build", "command": "\"$GODOT_BIN\" --headless --path . --import", "exit_code": 0, "duration_s": 7.6 },
+    { "id": "test", "command": "addons/gdUnit4/runtest.sh -a tests/unit -c -rd evidence/reports -rc 1", "exit_code": 0, "duration_s": 9.8 }
+  ],
+  "result": "passed",
+  "date": "2027-02-03T10:15:42+01:00",
+  "commit": "f1e2d3c",
+  "tree_clean": true
+}

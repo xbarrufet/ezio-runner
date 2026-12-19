@@ -1,0 +1,5 @@
+{"v2_trace":"jump_three_inputs_and_land","step":1,"label":"salto desde el suelo","state":{"air_jumps_used":0,"vertical_velocity":6.31,"on_ground":false},"signals":{"air_jump_performed":0,"landed":0}}
+{"v2_trace":"jump_three_inputs_and_land","step":2,"label":"segundo salto en el aire","state":{"air_jumps_used":1,"vertical_velocity":8.97,"on_ground":false},"signals":{"air_jump_performed":1,"landed":0}}
+{"v2_trace":"jump_three_inputs_and_land","step":3,"label":"tercer salto rechazado","state":{"air_jumps_used":1,"vertical_velocity":6.45,"on_ground":false},"signals":{"air_jump_performed":1,"landed":0}}
+{"v2_trace":"jump_three_inputs_and_land","step":4,"label":"aterrizaje","state":{"air_jumps_used":0,"vertical_velocity":0.0,"on_ground":true},"signals":{"air_jump_performed":1,"landed":1}}
+{"v2_trace":"jump_three_inputs_and_land","step":5,"label":"salto de nuevo tras aterrizar","state":{"air_jumps_used":0,"vertical_velocity":6.31,"on_ground":false},"signals":{"air_jump_performed":1,"landed":1}}

@@ -1,0 +1,91 @@
+# ILUSTRATIVO. Ruta en el juego: openspec/schemas/ezio-product/schema.yaml
+# Fork de spec-driven (OpenSpec 2.4.0) con `openspec schema fork spec-driven ezio-product`.
+# Los artefactos heredados (proposal, specs, design, tasks) se muestran RESUMIDOS: en el fork real
+# se conservan tal cual los genera el comando. Lo propio de Ezio esta marcado con "EZIO".
+# Los textos de `instruction` son un boceto; validar con `openspec schema validate`.
+name: ezio-product
+version: 1
+description: >
+  Workflow Product de Ezio: spec-driven mas gdd-delta, validation y decision.
+  Fork de spec-driven (OpenSpec 2.4.0). Ver FORK.md para version y diff.
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Propuesta del Change (por que, que cambia, alcance y exclusiones)
+    template: proposal.md
+    instruction: |
+      (heredada de spec-driven, sin cambios)
+      EZIO: si .openspec.yaml tiene x-ezio.origin, cita el Prototype archivado y
+      redacta la propuesta a partir de su seccion "Traspaso a Product".
+    requires: []
+
+  - id: specs
+    generates: "specs/**/*.md"
+    description: Delta specs por capability
+    template: spec.md
+    instruction: |
+      (heredada de spec-driven, sin cambios)
+    requires: [proposal]
+
+  - id: design
+    generates: design.md
+    description: Decisiones tecnicas
+    template: design.md
+    instruction: |
+      (heredada de spec-driven, sin cambios)
+    requires: [proposal]
+
+  - id: gdd-delta                         # EZIO
+    generates: gdd-delta.md
+    description: Propuesta de cambios al GDD (docs/gdd/), sin cifras ni comportamiento verificable
+    template: gdd-delta.md
+    instruction: |
+      Redacta una tabla seccion / texto actual / texto propuesto para docs/gdd/.
+      El GDD describe intencion y sensacion; las cifras y el comportamiento verificable
+      viven en las specs, no aqui. Nada del GDD vigente cambia al crear este artefacto.
+      Regla del workflow: el delta del GDD SOLO se aplica al archivar un Product aceptado.
+    requires: [proposal]
+
+  - id: tasks
+    generates: tasks.md
+    description: Lista de tareas con casillas
+    template: tasks.md
+    instruction: |
+      (heredada de spec-driven)
+      EZIO: cada tarea indica como se verifica. Incluye una tarea de regresion del
+      comportamiento base. Si S4 mostro que el agente no aplica gdd-delta al archivar,
+      anade una ultima tarea "Aplicar el delta del GDD" (ver README, decisiones).
+    requires: [specs, design, gdd-delta]
+
+  - id: validation                        # EZIO
+    generates: validation.md
+    description: Entradas de validacion V1/V2/V3 con evidencia y resultado
+    template: validation.md
+    instruction: |
+      Una entrada por criterio. V1 = build y tests; V2 = escenario en Godot (columnas
+      Escenario y Comando, p. ej. spikes/v2-godot-cli/run.sh jump_single); V3 = playtest.
+      Resultado inicial: pendiente. Un V2 pendiente no es un fallo. El agente NO marca
+      "correcto" sin evidencia con commit probado.
+    requires: [specs]
+
+  - id: decision                          # EZIO
+    generates: decision.md
+    description: Decision firmada por una persona (accept | reject)
+    template: decision.md
+    instruction: |
+      La redacta y firma una persona; el agente solo puede dejar la plantilla.
+      Un Product acaba en accept o reject. No se archiva sin decision firmada.
+    requires: [validation]
+
+apply:
+  # Decision (S5): si un artefacto pendiente impide archivar, `decision` NO es requisito de apply.
+  requires: [tasks, validation]
+  tracks: tasks.md
+  instruction: |
+    EZIO (una tarea por ejecucion):
+    1. Ejecuta `ezio change check <change>`; si falla, detente.
+    2. Toma la primera tarea sin marcar de tasks.md. Solo esa.
+    3. Implementala y comprueba su criterio de verificacion.
+    4. Marca la casilla y haz un commit "<change>/<n>: <titulo>".
+    5. Detente y reporta. No aceptes el Change ni escribas decision.md.
+    6. Reglas del workflow Product: no toques docs/gdd/ ni openspec/specs/ durante apply.

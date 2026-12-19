@@ -1,0 +1,3 @@
+{"scenario":"jump_single","step":"estado inicial","state":{"jumps_used":0,"vertical_velocity":0.0,"on_floor":true}}
+{"scenario":"jump_single","step":"pulsar salto","state":{"jumps_used":1,"vertical_velocity":4.12,"on_floor":false}}
+{"scenario":"jump_single","step":"aterrizar","state":{"jumps_used":0,"vertical_velocity":0.0,"on_floor":true}}

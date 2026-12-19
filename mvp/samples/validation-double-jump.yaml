@@ -1,0 +1,41 @@
+schema_version: "0.1"
+change: CHG-004
+status: planned
+
+levels:
+  - id: V1
+    name: Technical and functional
+    required: true
+    criteria:
+      - id: V1-001
+        requirement: REQ-MOV-004
+        method: godot_unit_test
+        expected: El contador de saltos permite dos saltos y rechaza el tercero.
+        evidence_type: test_report
+
+  - id: V2
+    name: In-game runtime
+    required: true
+    criteria:
+      - id: V2-001
+        requirement: REQ-MOV-004
+        method: reproducible_runtime_scenario
+        scenario: jump_three_inputs_and_land
+        expected: Se observa el segundo impulso, se ignora el tercero y se recupera el estado al aterrizar.
+        evidence_type: [runtime_log, screenshot]
+
+  - id: V3
+    name: Human gameplay approval
+    required: true
+    criteria:
+      - id: V3-001
+        requirement: REQ-MOV-004
+        method: playtest
+        expected: El segundo salto se percibe controlable, legible y útil.
+        evidence_type: human_decision
+        approver_role: developer
+
+acceptance_rule:
+  required_levels: [V1, V2, V3]
+  missing_evidence: block
+  stale_evidence: block

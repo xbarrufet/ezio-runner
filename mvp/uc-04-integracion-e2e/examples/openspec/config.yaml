@@ -1,0 +1,53 @@
+# EJEMPLO ILUSTRATIVO (UC-04). Ruta en el juego: openspec/config.yaml
+# Solo se muestran las ADICIONES de UC-04 sobre el config.yaml de UC-01 (context, rules previas
+# y apply.guidance no se repiten). Claves verificadas en OpenSpec 2.4.0: schema, context, rules,
+# operations.apply/archive.guidance. Las guias son consejos aditivos; OpenSpec no las comprueba.
+#
+# El bloque `lifecycle` es INFERIDO de los tipos (dist/core/lifecycle.d.ts): validar con
+# `openspec validate` antes de darlo por bueno. OpenSpec NO ejecuta los hooks: las skills los
+# leen y los cumple el agente.
+schema: spec-driven
+
+rules:
+  tasks:
+    - Cada tarea indica como se verifica.
+    - El Change incluye validation.md y gdd-delta.md (el segundo solo si propone cambios del GDD).
+    - Las entradas V2 sin ejecutar se dejan como "pendiente"; nada falla por ello.
+  # Con spec-driven solo existen los ids proposal, specs, design y tasks: las reglas de
+  # validation.md y gdd-delta.md se cuelgan de `tasks` (o de `proposal`) hasta tener esquema propio (E1).
+
+operations:
+  archive:
+    guidance:
+      - No archivar sin decision.md firmado por una persona (campo Responsable).
+      - Aplicar gdd-delta.md a docs/gdd/ solo al archivar un Product aceptado (decision accept).
+      - Un Prototype (skip_specs true) se archiva sin tocar openspec/specs ni docs/gdd.
+      - Conservar validation.md, decision.md, evidence/ y gdd-delta.md dentro del archivo del Change.
+
+# --- INFERIDO: formato exacto sin verificar ---
+lifecycle:
+  actions:
+    ezio-check-before-apply:
+      title: Comprobar el contexto del Change con la CLI de Ezio
+      description: Garantiza rama, x-ezio y esquema coherentes antes de implementar.
+      instructions: |
+        Ejecuta `ezio change check <change>`. Si falla, detente y reporta el error
+        a la persona; no continues con apply. No crees otro Change.
+    check-decision-before-archive:
+      title: Comprobar la decision antes de archivar
+      description: Evita archivar un Change sin decision firmada o con evidencias sin resultado.
+      instructions: |
+        Lee openspec/changes/<change>/decision.md y comprueba que tiene Decision y Responsable
+        (una persona). Lee validation.md: toda entrada requerida (V1, V3) debe tener resultado;
+        las entradas V2 en "pendiente" se permiten. Si algo falta, detente y reporta.
+        No firmes la decision tu mismo.
+  triggers:
+    # Flujo A (Prototype try-camera): modo suggest
+    # Flujo B (Product add-camera-look-ahead): modo auto
+    # El modo se cambia aqui entre ejecuciones para comparar (ver integration-report.md).
+    - on: change.apply.before
+      action: ezio-check-before-apply
+      mode: suggest
+    - on: change.archive.before
+      action: check-decision-before-archive
+      mode: suggest

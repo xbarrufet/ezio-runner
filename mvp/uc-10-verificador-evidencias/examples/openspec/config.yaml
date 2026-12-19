@@ -1,0 +1,35 @@
+# EJEMPLO ILUSTRATIVO (UC-10). Ruta en el juego: openspec/config.yaml
+# Solo se muestran las ADICIONES de UC-10. Verificado en OpenSpec 2.4.0: schema, context, rules,
+# operations.*.guidance. INFERIDO, validar con `openspec validate` (y comprobar que no avisa):
+#   - el bloque `lifecycle` (acciones y disparadores);
+#   - la clave `x-ezio.verify` (ubicacion de los comandos V1; alternativa: un fichero propio ezio.yaml).
+# OpenSpec NO ejecuta los hooks: los lee la skill y los cumple el agente.
+x-ezio:
+  verify:
+    V1:
+      commands:
+        - id: build
+          command: '"$GODOT_BIN" --headless --path . --import'
+        - id: test
+          command: 'addons/gdUnit4/runtest.sh -a tests/unit -c -rd evidence/reports -rc 1'
+
+operations:
+  archive:
+    guidance:
+      - Antes de archivar ejecuta `ezio verify <change>`; si devuelve un codigo distinto de 0, no archives.
+      - No archivar sin decision.md firmado por una persona.
+
+# --- INFERIDO: formato exacto sin verificar ---
+lifecycle:
+  actions:
+    ezio-verify-before-archive:
+      title: Verificar evidencias antes de archivar
+      description: Bloquea el archivado si falta, falla o esta obsoleta una evidencia requerida.
+      instructions: |
+        Ejecuta `ezio verify <change>`. Si el codigo de salida no es 0 (10 fallida, 11 ausente,
+        12 obsoleta, 13 decision), detente, reporta la salida a la persona y NO archives.
+        No edites evidencias ni validation.md para esquivar el bloqueo.
+  triggers:
+    - on: change.archive.before
+      action: ezio-verify-before-archive
+      mode: auto

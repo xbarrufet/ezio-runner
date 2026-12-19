@@ -1,0 +1,12 @@
+# EJEMPLO ILUSTRATIVO (UC-11). Ruta en el juego: openspec/changes/add-v2-doble-salto/.openspec.yaml
+# Change de seguimiento (nombre no canonico) que cierra el V2 pendiente de `doble-salto`, ya archivado.
+# `skip_specs: true` con ezio-product es INFERIDO (el plan lo documenta con el esquema estandar): validar.
+schema: ezio-product
+created: 2027-02-16
+goal: Añadir el escenario V2 del doble salto y su evidencia, sin cambiar el comportamiento del juego.
+skip_specs: true
+x-ezio:
+  workflow: product
+  branch: change/add-v2-doble-salto
+  base_revision: 5a6b7c8
+  origin: doble-salto

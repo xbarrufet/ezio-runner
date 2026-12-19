@@ -1,0 +1,21 @@
+schema_version: "0.1"
+id: EV-004-02
+change: CHG-004
+task: CHG-004/T002
+criteria: [V1-001, V2-001]
+level: V2
+status: pending
+
+scenario: jump_three_inputs_and_land
+tested_revision: <git-revision>
+input_digest: <sha256-of-input-sequence>
+started_at: <yyyy-mm-ddThh:mm:ssZ>
+
+observations:
+  second_jump_triggered: null
+  third_jump_ignored: null
+  jumps_reset_on_landing: null
+
+result: pending
+report: evidence/EV-004-02-runtime.log
+notes: Sustituir los valores null por observaciones reales; una evidencia pendiente no permite aceptar el Change.

@@ -1,0 +1,11 @@
+; EJEMPLO ILUSTRATIVO (UC-09), BOCETO sin ejecutar. Ruta en el juego: game/data/movement_data.tres
+; Modificado: se añade max_air_jumps (valor validado en el Prototype doble-impulso, como dato).
+[gd_resource type="Resource" script_class="MovementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/scripts/movement/movement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+run_speed = 6.0
+jump_velocity = 9.5
+max_air_jumps = 1

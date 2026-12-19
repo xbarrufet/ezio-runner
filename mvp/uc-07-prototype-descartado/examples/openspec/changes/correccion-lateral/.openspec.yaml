@@ -1,0 +1,9 @@
+# ILUSTRATIVO. Ruta: openspec/changes/correccion-lateral/.openspec.yaml
+schema: ezio-prototype
+created: 2026-12-21
+goal: Probar si una correccion lateral limitada en el aire mejora el control sin trivializar los obstaculos
+skip_specs: true        # Prototype sin specs (ver Notas del README)
+x-ezio:
+  workflow: prototype
+  branch: change/correccion-lateral
+  base_revision: a1b2c3d   # etiqueta baseline

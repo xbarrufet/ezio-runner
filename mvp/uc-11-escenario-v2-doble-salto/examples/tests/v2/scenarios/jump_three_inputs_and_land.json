@@ -1,0 +1,52 @@
+{
+  "_nota": "EJEMPLO ILUSTRATIVO (UC-11). Ruta en el juego: tests/v2/scenarios/jump_three_inputs_and_land.json. Escenario como datos; la suite solo lo interpreta. Los valores son de ejemplo, sin ejecutar.",
+  "name": "jump_three_inputs_and_land",
+  "description": "Salto, segundo impulso, tercero ignorado, aterrizaje y salto de nuevo.",
+  "scene": "res://tests/scenes/jump_arena.tscn",
+  "fixed_delta_ms": 16,
+  "tolerance": { "vertical_velocity": 0.05 },
+  "initial_state": { "on_ground": true, "air_jumps_used": 0, "vertical_velocity": 0.0 },
+  "steps": [
+    {
+      "id": 1,
+      "label": "salto desde el suelo",
+      "action": "jump",
+      "frames_after": 6,
+      "expect": { "on_ground": false, "air_jumps_used": 0, "vertical_velocity_gt": 0.0 },
+      "signal_totals": { "air_jump_performed": 0, "landed": 0 }
+    },
+    {
+      "id": 2,
+      "label": "segundo salto en el aire",
+      "action": "jump",
+      "frames_after": 6,
+      "expect": { "on_ground": false, "air_jumps_used": 1, "vertical_velocity_gt": 0.0 },
+      "signal_totals": { "air_jump_performed": 1, "landed": 0 }
+    },
+    {
+      "id": 3,
+      "label": "tercer salto rechazado",
+      "action": "jump",
+      "frames_after": 6,
+      "expect": { "on_ground": false, "air_jumps_used": 1, "vertical_velocity_not_above_previous": true },
+      "signal_totals": { "air_jump_performed": 1, "landed": 0 }
+    },
+    {
+      "id": 4,
+      "label": "aterrizaje",
+      "action": "wait_signal",
+      "signal": "landed",
+      "timeout_ms": 3000,
+      "expect": { "on_ground": true, "air_jumps_used": 0 },
+      "signal_totals": { "air_jump_performed": 1, "landed": 1 }
+    },
+    {
+      "id": 5,
+      "label": "salto de nuevo tras aterrizar",
+      "action": "jump",
+      "frames_after": 6,
+      "expect": { "on_ground": false, "air_jumps_used": 0, "vertical_velocity_gt": 0.0 },
+      "signal_totals": { "air_jump_performed": 1, "landed": 1 }
+    }
+  ]
+}

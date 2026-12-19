@@ -1,14 +1,29 @@
 # macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon?
+.Spotlight-V100/
+.Trashes/
 
 # Godot
 .godot/
+.mono/
 .import/
+data_*/
+export.cfg
 
 # Godot C# / .NET generated files
-.mono/
-bin/
-obj/
 *.csproj
+*.csproj.user
 *.sln
 *.sln.DotSettings.user
+bin/
+obj/
+.vs/
+
+# Build and export output
+build/
+exports/
+

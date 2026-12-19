@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- EJEMPLO ILUSTRATIVO (UC-05), RESUMIDO Y A MANO: no es una salida real de GdUnit4.
+     Ruta en el juego: openspec/changes/smoke-v2/evidence/V2-001/results.xml
+     El veredicto real es el codigo de salida mas este fichero (JUnit). -->
+<testsuites id="2026-12-21_10-14-03" name="report_1" tests="1" failures="0" time="1.842">
+  <testsuite id="1" name="TestJumpSingle" package="res://tests/v2" tests="1" failures="0" errors="0" skipped="0" time="1.842">
+    <testcase name="test_jump_single" classname="TestJumpSingle" time="1.842"/>
+  </testsuite>
+</testsuites>

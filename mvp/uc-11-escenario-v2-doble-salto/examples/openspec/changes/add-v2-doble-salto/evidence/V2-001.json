@@ -1,0 +1,24 @@
+{
+  "_nota": "EJEMPLO ILUSTRATIVO (UC-11). Ruta en el juego: openspec/changes/add-v2-doble-salto/evidence/V2-001.json. Mismo esquema que V1 (UC-10) con level V2; datos inventados, sin ejecutar.",
+  "schema_version": 1,
+  "change": "add-v2-doble-salto",
+  "level": "V2",
+  "scenario": "jump_three_inputs_and_land",
+  "commands": [
+    {
+      "id": "v2",
+      "command": "spikes/v2-godot-cli/run.sh jump_three_inputs_and_land",
+      "exit_code": 0,
+      "duration_s": 5.3
+    }
+  ],
+  "result": "passed",
+  "date": "2027-02-17T11:05:31+01:00",
+  "commit": "d4e5f6a",
+  "tree_clean": true,
+  "reports": [
+    "evidence/V2-001/results.xml",
+    "evidence/V2-001/trace.jsonl"
+  ],
+  "environment": { "godot": "4.3-stable", "gdunit4": "<version fijada en UC-05>", "os": "macOS" }
+}

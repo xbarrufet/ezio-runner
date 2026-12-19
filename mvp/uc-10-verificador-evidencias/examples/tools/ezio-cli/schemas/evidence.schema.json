@@ -1,0 +1,35 @@
+{
+  "$comment": "EJEMPLO ILUSTRATIVO (UC-10). Ruta en el repositorio de Ezio: tools/ezio-cli/schemas/evidence.schema.json (se copia al juego si se quiere validar alli). Esquema propuesto por Ezio, no de OpenSpec.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidencia de validacion automatica (V1 y V2)",
+  "type": "object",
+  "required": ["schema_version", "change", "level", "commands", "result", "date", "commit", "tree_clean"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "change": { "type": "string", "minLength": 1 },
+    "level": { "enum": ["V1", "V2"] },
+    "scenario": { "type": "string", "description": "Solo V2: nombre del escenario." },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "command", "exit_code", "duration_s"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "command": { "type": "string" },
+          "exit_code": { "type": "integer" },
+          "duration_s": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "result": { "enum": ["passed", "failed"], "description": "passed solo si todos los exit_code son 0." },
+    "date": { "type": "string", "format": "date-time" },
+    "commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "Commit probado (HEAD al ejecutar)." },
+    "tree_clean": { "type": "boolean", "description": "false si habia cambios sin guardar al ejecutar." },
+    "reports": { "type": "array", "items": { "type": "string" }, "description": "Rutas a informes (results.xml, HTML, trazas)." },
+    "environment": { "type": "object", "description": "Opcional: version de Godot, plugin y sistema." }
+  }
+}

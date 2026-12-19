@@ -1,0 +1,12 @@
+# EJEMPLO ILUSTRATIVO (UC-11): regresion provocada. NO se aplica a main: se aplica en una rama
+# temporal `regression/v2-doble-salto` y se descarta. Boceto sin ejecutar.
+--- a/game/scripts/movement/jump_rules.gd
++++ b/game/scripts/movement/jump_rules.gd
+@@ -22,7 +22,7 @@ func press_jump() -> void:
+ 		on_ground = false
+ 		jumped_from_ground = true
+-	elif jumped_from_ground and air_jumps_used < data.max_air_jumps:
++	elif jumped_from_ground:
+ 		air_jumps_used += 1
+ 		vertical_velocity = data.jump_velocity
+ 		air_jump_performed.emit()

@@ -1,0 +1,45 @@
+schema_version: "0.1"
+id: CHG-003
+title: Experimentar con el control aéreo
+workflow: prototype
+status: validating
+origin: null
+requires: [CHG-001]
+base_revision: <git-revision>
+
+intent:
+  original_request: El jugador necesita poder corregir parcialmente la trayectoria durante el salto.
+  desired_outcome: Determinar si el control aéreo mejora la sensación de respuesta sin hacer trivial el movimiento.
+
+hypothesis:
+  statement: Un control lateral limitado durante el salto mejora la corrección percibida.
+  success_criteria:
+    - id: PROTO-AC-001
+      expected: El jugador puede corregir la trayectoria sin detener completamente el impulso vertical.
+      validation: V2
+    - id: PROTO-AC-002
+      expected: La respuesta se percibe controlable durante un playtest breve.
+      validation: V3
+
+scope:
+  includes:
+    - Control lateral durante el estado aéreo.
+    - Una escena experimental aislada.
+  excludes:
+    - Actualizar Requirements vigentes.
+    - Balance final del personaje.
+    - Arte final.
+
+impacts:
+  capabilities: [CAP-MOVEMENT]
+  gdd_documents: [GDD-MOVEMENT-001]
+  atlas_entries: [PLAYER-001]
+
+experiment:
+  isolation: scene_and_configuration
+  temporary_code_must_be_marked: true
+  expiry: <yyyy-mm-dd>
+
+decision:
+  allowed: [iterate, discard, promote]
+  required: true

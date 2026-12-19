@@ -1,0 +1,8 @@
+EJEMPLO ILUSTRATIVO (UC-10): salida esperada, NO ejecutada.
+
+$ ezio verify verify-pilot
+[ezio] verify verify-pilot  (estado a archivar: f1e2d3c)
+  V1  validation.md declara evidence/V1-001.json: no hay ninguna evidencia V1
+[ezio] BLOQUEADO: V1: evidencia ausente. Ejecuta `ezio validate verify-pilot --level V1`.
+$ echo $?
+11

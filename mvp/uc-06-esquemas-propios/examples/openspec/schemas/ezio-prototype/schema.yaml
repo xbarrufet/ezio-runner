@@ -1,0 +1,58 @@
+# ILUSTRATIVO. Ruta en el juego: openspec/schemas/ezio-prototype/schema.yaml
+# Creado con `openspec schema init ezio-prototype`. Sin `specs` ni `gdd-delta`: los cambios
+# de spec y GDD llegan con el Product promovido. Boceto; validar con `openspec schema validate`.
+# En el Change, .openspec.yaml lleva `skip_specs: true` (con este esquema no hay artefacto specs).
+name: ezio-prototype
+version: 1
+description: >
+  Workflow Prototype de Ezio: hipotesis medible, tareas, validacion y decision.
+  Sin specs ni delta del GDD.
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Peticion, hipotesis medible, alcance, exclusiones y criterio de decision
+    template: proposal.md
+    instruction: |
+      Redacta: peticion, HIPOTESIS medible (que se mide y con que umbral o comparacion),
+      alcance, exclusiones y criterio de decision. Marca el Change con skip_specs: true
+      en .openspec.yaml. No crees specs ni gdd-delta.
+    requires: []
+
+  - id: tasks
+    generates: tasks.md
+    description: Tareas de la variante y del selector de playtest
+    template: tasks.md
+    instruction: |
+      Tareas pequenas. La variante se controla por un parametro de datos y se elige con
+      un selector solo en la build de playtest. Cada tarea indica como se verifica.
+    requires: [proposal]
+
+  - id: validation
+    generates: validation.md
+    description: V1 manual, V2 (con "no aplica" justificado) y V3 comparativo
+    template: validation.md
+    instruction: |
+      Un Prototype usa V1 manual y V3. V2 solo si se justifica; si no, fila "no aplica"
+      con motivo. No se interpreta ningun nivel automaticamente.
+    requires: [proposal]
+
+  - id: decision
+    generates: decision.md
+    description: Decision firmada (promote | discard)
+    template: decision.md
+    instruction: |
+      La firma una persona. Decisiones posibles: promote o discard.
+      Con promote, la seccion "Traspaso a Product" es obligatoria y completa.
+      Con discard, esa seccion se borra o se marca "no aplica". El discard conserva
+      hipotesis, evidencias y motivo, y que se podria recuperar mas tarde.
+      Regla del workflow: un Prototype nunca modifica docs/gdd/ ni openspec/specs/ ni se
+      fusiona en main; se etiqueta proto/<nombre>.
+    requires: [validation]
+
+apply:
+  requires: [tasks, validation]
+  tracks: tasks.md
+  instruction: |
+    EZIO (una tarea por ejecucion): ejecuta `ezio change check <change>`; toma solo la
+    primera tarea sin marcar; implementala y verifica su criterio; marca la casilla y haz
+    commit "<change>/<n>: <titulo>"; detente y reporta. No decidas promote ni discard.

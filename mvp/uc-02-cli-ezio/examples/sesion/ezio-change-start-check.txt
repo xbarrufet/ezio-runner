@@ -1,0 +1,36 @@
+# SESIÓN ILUSTRATIVA (UC-02): salida inventada, no capturada de una ejecución real.
+# Repositorio: pochili-runner/, fecha 2026-12-17.
+
+$ ezio --version
+ezio 0.1.0
+
+# 1) Caso correcto
+$ git status --short
+$ ezio change start smoke-test --workflow prototype
+Switched to a new branch 'change/smoke-test'
+Change smoke-test listo en change/smoke-test (base a1b2c3d, esquema spec-driven)
+
+$ ezio change check smoke-test
+OK: smoke-test (rama, x-ezio y esquema coherentes)
+
+# 2) Árbol sucio: se detiene y pide decisión explícita
+$ echo "nota" > borrador.txt
+$ ezio change start otro --workflow product
+ERROR: árbol sucio: guarda o descarta los cambios y decide explícitamente
+$ echo $?
+1
+$ git branch --list 'change/otro'
+$                                # no se creó ninguna rama
+
+# 3) check en la rama equivocada
+$ rm borrador.txt && git switch main
+$ ezio change check smoke-test
+FALLO: rama actual 'main', se esperaba 'change/smoke-test'
+$ echo $?
+1
+
+# 4) Change creado con la skill sin pasar por la CLI (esquema por defecto, sin x-ezio)
+$ ezio change check smoke-v2
+FALLO: rama actual 'main', se esperaba 'change/smoke-v2'
+FALLO: falta x-ezio.base_revision (¿Change creado sin ezio change start?)
+FALLO: falta x-ezio.workflow

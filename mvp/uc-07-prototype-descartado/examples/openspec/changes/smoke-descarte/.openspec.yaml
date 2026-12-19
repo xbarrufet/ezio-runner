@@ -1,0 +1,9 @@
+# ILUSTRATIVO. Change de humo para el plan alternativo de UC-07.
+schema: ezio-prototype
+created: 2026-12-22
+goal: Prueba tecnica del camino de descarte (no es una decision de diseno)
+skip_specs: true
+x-ezio:
+  workflow: prototype
+  branch: change/smoke-descarte
+  base_revision: a1b2c3d

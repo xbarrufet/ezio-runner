@@ -1,0 +1,52 @@
+schema_version: "0.1"
+id: CHG-004
+title: Incorporar el doble salto
+workflow: product
+status: planning
+origin: CHG-003
+requires: [CHG-001]
+base_revision: <git-revision>
+
+intent:
+  original_request: Permitir un segundo salto antes de aterrizar.
+  desired_outcome: El jugador puede corregir su trayectoria con un único impulso adicional.
+
+scope:
+  includes:
+    - Permitir un segundo salto en el aire.
+    - Ignorar una tercera pulsación hasta el aterrizaje.
+    - Recuperar los saltos disponibles al aterrizar.
+    - Actualizar la presentación necesaria.
+  excludes:
+    - Cambiar la altura del salto inicial.
+    - Crear potenciadores de salto.
+    - Producir arte final.
+
+impacts:
+  capabilities: [CAP-MOVEMENT]
+  gdd_documents: [GDD-MOVEMENT-001]
+  atlas_entries: [PLAYER-001, PLAYER-ANIM-JUMP]
+  modify:
+    - game/world/player/movement.gd
+    - data/player/movement_config.tres
+  review:
+    - game/presentation/player/jump_animation.tres
+  regression:
+    - REQ-MOV-001
+    - REQ-MOV-002
+
+requirement_deltas:
+  - operation: add
+    capability: CAP-MOVEMENT
+    requirement:
+      id: REQ-MOV-004
+      statement: En el aire, una única pulsación adicional produce un segundo salto y las siguientes se ignoran hasta aterrizar.
+      validation: [V1, V2, V3]
+  - operation: modify
+    capability: CAP-MOVEMENT
+    requirement: REQ-MOV-003
+    statement: Al aterrizar se recuperan el salto desde el suelo y el salto adicional.
+
+acceptance:
+  required: [V1, V2, V3]
+  human_approval_required: true

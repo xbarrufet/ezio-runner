@@ -1,0 +1,30 @@
+# Ejemplo ilustrativo. La CLI podrá validar este contrato en una fase posterior.
+schema_version: "0.1"
+project_id: pochili-runner
+project_name: Pochili Runner
+
+paths:
+  gdd: docs/gdd
+  adr: docs/adr
+  capabilities: .ezio/capabilities
+  changes: .ezio/changes
+  archive: .ezio/archive
+  atlas: .ezio/atlas
+  game: game
+  data: data
+  tests: tests
+
+commands:
+  build: "godot --headless --path . --editor --quit"
+  test_v1: "godot --headless --path . --editor --quit"
+  run_game: "godot --path ."
+
+validation:
+  required_levels: [V1, V2, V3]
+  human_approval_for: [V3]
+  evidence_directory: evidence
+
+policies:
+  one_active_task: true
+  atomic_writes: true
+  archive_requires_decision: true

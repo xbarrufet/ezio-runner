@@ -1,0 +1,33 @@
+schema_version: "0.1"
+id: GAME-POCHILI-RUNNER
+name: Pochili Runner
+status: pilot
+
+genre: 2d_runner
+engine:
+  name: Godot
+  version: "4.x"
+  language: GDScript
+platforms:
+  - desktop
+dimensions: 2d
+
+design:
+  pillars:
+    - readable movement
+    - responsive controls
+    - short replayable runs
+  core_loop: Run, avoid obstacles, improve the route and retry.
+  mechanics:
+    - automatic movement
+    - lane movement
+    - jump
+    - air control
+  non_goals:
+    - online multiplayer
+    - procedural world generation
+    - final art production
+
+profiles:
+  candidate_capabilities:
+    - CAP-MOVEMENT

@@ -1,0 +1,11 @@
+# EJEMPLO ILUSTRATIVO (UC-02). Ruta: openspec/changes/smoke-test/.openspec.yaml
+# Resultado de `ezio change start smoke-test --workflow prototype` en E0 (esquema spec-driven).
+# No lleva skip_specs porque en E0 no se descarta la parte de specs; si el Prototype no
+# tuviera specs, añadir `skip_specs: true`.
+schema: spec-driven
+created: 2026-12-17
+goal: Probar que la CLI crea rama y carpeta con el esquema correcto
+x-ezio:
+  workflow: prototype
+  branch: change/smoke-test
+  base_revision: a1b2c3d

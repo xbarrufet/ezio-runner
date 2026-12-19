@@ -1,0 +1,17 @@
+EJEMPLO ILUSTRATIVO (UC-10): salida esperada, NO ejecutada.
+
+$ ezio validate verify-pilot --level V1
+[ezio] change=verify-pilot rama=change/verify-pilot commit=f1e2d3c arbol=limpio
+[ezio] build ... ok (7.6 s)
+[ezio] test  ... ok (9.8 s)
+[ezio] evidencia escrita: openspec/changes/verify-pilot/evidence/V1-001.json (passed)
+$ echo $?
+0
+
+$ ezio verify verify-pilot
+[ezio] verify verify-pilot  (estado a archivar: f1e2d3c)
+  V1  evidence/V1-001.json  correcta, commit f1e2d3c coincide con el estado a archivar
+  decision.md               existe; Decision=accept; Responsable rellenado
+[ezio] RESULTADO: correcto
+$ echo $?
+0

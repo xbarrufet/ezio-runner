@@ -1,0 +1,11 @@
+# ILUSTRATIVO. Ruta: openspec/changes/doble-impulso/.openspec.yaml
+# Tras archivar se anota promoted_to (clave propia de Ezio, con prefijo x-).
+schema: ezio-prototype
+created: 2026-12-23
+goal: Probar si un impulso adicional en el aire permite corregir la trayectoria sin eliminar el riesgo
+skip_specs: true
+x-ezio:
+  workflow: prototype
+  branch: change/doble-impulso
+  base_revision: a1b2c3d   # etiqueta baseline
+  promoted_to: doble-salto  # anotado al archivar

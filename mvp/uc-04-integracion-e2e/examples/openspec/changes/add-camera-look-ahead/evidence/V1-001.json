@@ -1,0 +1,12 @@
+{
+  "_nota": "EJEMPLO ILUSTRATIVO (UC-04). Ruta en el juego: openspec/changes/add-camera-look-ahead/evidence/V1-001.json. En E0 se escribe a mano; el verificador automatico llega en E2 (UC-10). Los comandos son bocetos sin ejecutar.",
+  "change": "add-camera-look-ahead",
+  "comandos": [
+    "godot --headless --path . --quit",
+    "addons/gdUnit4/runtest.sh -a tests/unit -c -rd evidence/gdunit-report"
+  ],
+  "resultado": "correcto",
+  "fecha": "2026-12-19T17:42:10+01:00",
+  "commit": "e5f6a7b",
+  "tree_clean": true
+}

@@ -1,0 +1,9 @@
+# EJEMPLO ILUSTRATIVO (UC-03). Resultado de:
+#   ezio change start create-minimal-world --workflow product
+schema: spec-driven
+created: 2026-12-17
+goal: Crear el mundo mínimo de Pochili Runner con plano, entidad y cámara fija visibles
+x-ezio:
+  workflow: product
+  branch: change/create-minimal-world
+  base_revision: 7e8f9a0

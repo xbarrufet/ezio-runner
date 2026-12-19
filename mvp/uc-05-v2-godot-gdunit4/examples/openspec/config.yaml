@@ -1,0 +1,34 @@
+# EJEMPLO ILUSTRATIVO (UC-05). Ruta en el juego: openspec/config.yaml
+# Solo se muestran las ADICIONES de UC-05 al config.yaml de UC-01 y UC-04.
+# El bloque `lifecycle` es INFERIDO de los tipos (dist/core/lifecycle.d.ts): validar con
+# `openspec validate`. OpenSpec NO ejecuta el hook: lo lee la skill y lo cumple el agente,
+# por eso se prueba en modo suggest y en modo auto (3 ejecuciones cada uno).
+schema: spec-driven
+
+operations:
+  apply:
+    guidance:
+      - Al terminar apply, ejecutar las entradas V2 pendientes de validation.md (hook change.apply.completed).
+  archive:
+    guidance:
+      - No archivar si validation.md tiene una entrada V2 en fallo o en pendiente sin justificar.
+      - No archivar sin decision.md firmado por una persona.
+
+# --- INFERIDO: formato exacto sin verificar ---
+lifecycle:
+  actions:
+    run-pending-v2:
+      title: Ejecutar las entradas V2 pendientes
+      description: Lanza cada escenario V2 declarado en validation.md y registra el resultado.
+      instructions: |
+        Lee openspec/changes/<change>/validation.md. Para cada fila V2 con Resultado "pendiente":
+        1. Ejecuta el Comando de la fila desde la raiz del repositorio (requiere GODOT_BIN).
+        2. Copia la evidencia a openspec/changes/<change>/evidence/V2-<n>/ (results.xml,
+           trace.jsonl, meta.json). El commit probado es el que escribe meta.json.
+        3. Actualiza la fila: Evidencia, Resultado (correcto si el codigo de salida es 0, fallo
+           si es 100 o 101) y Commit. No cambies nada mas.
+        Si no puedes ejecutar el comando, deja "pendiente" y reportalo; no inventes resultados.
+  triggers:
+    - on: change.apply.completed
+      action: run-pending-v2
+      mode: auto      # se repite la cadena con `suggest` (registro de ejecuciones)

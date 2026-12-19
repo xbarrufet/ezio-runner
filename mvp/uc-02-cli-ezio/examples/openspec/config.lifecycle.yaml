@@ -1,0 +1,19 @@
+# EJEMPLO ILUSTRATIVO (UC-02, spike S7a). Fragmento que se AÑADIRÍA a openspec/config.yaml.
+# INFERIDO de los tipos de OpenSpec (dist/core/lifecycle.d.ts): validar con `openspec validate`.
+# OpenSpec NO ejecuta este hook; la skill lo lee y lo cumple el agente.
+# Para el spike se cambia `mode` entre suggest y auto (3 ejecuciones cada uno).
+lifecycle:
+  actions:
+    ezio-start-guard:
+      title: Crear el Change con la CLI de Ezio
+      description: Red de seguridad si se invoca la skill de propuesta sin pasar por la CLI.
+      instructions: |
+        Antes de crear el Change <nombre>: comprueba que la rama actual es change/<nombre>
+        y que openspec/changes/<nombre>/.openspec.yaml tiene la clave x-ezio.
+        Si no es así, DETENTE y ejecuta
+        `ezio change start <nombre> --workflow <prototype|product>`; después continúa
+        con el Change ya existente. No crees el Change con el esquema por defecto.
+  triggers:
+    - on: change.create.before
+      action: ezio-start-guard
+      mode: suggest   # segunda tanda: auto

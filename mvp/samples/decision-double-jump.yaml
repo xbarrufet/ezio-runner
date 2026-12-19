@@ -1,0 +1,22 @@
+schema_version: "0.1"
+change: CHG-004
+decision: pending
+status: open
+
+allowed_decisions:
+  - accept
+  - iterate
+  - reject
+
+required_checks:
+  - Todas las tareas obligatorias están completadas.
+  - Las evidencias corresponden a la revisión final.
+  - No quedan discrepancias de alcance sin resolver.
+  - El GDD, la Capability y los Requirements son coherentes.
+  - La aprobación humana está registrada cuando aplica.
+
+record:
+  decided_by: null
+  decided_at: null
+  rationale: null
+  follow_up_change: null

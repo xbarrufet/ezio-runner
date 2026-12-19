@@ -1,0 +1,6 @@
+<!-- EJEMPLO ILUSTRATIVO (UC-11). Forma aproximada de un informe JUnit; el contenido real lo escribe GdUnit4. -->
+<testsuites>
+  <testsuite name="test_jump_three_inputs_and_land" tests="1" failures="0" errors="0">
+    <testcase name="test_jump_three_inputs_and_land" time="5.1"/>
+  </testsuite>
+</testsuites>

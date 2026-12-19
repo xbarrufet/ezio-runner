@@ -1,0 +1,22 @@
+EJEMPLO ILUSTRATIVO (UC-11): resultado ESPERADO con la regresion aplicada. NO ejecutado; el formato
+exacto de los mensajes de GdUnit4 puede variar.
+
+$ spikes/v2-godot-cli/run.sh jump_three_inputs_and_land
+...
+test_jump_three_inputs_and_land ... FAILED
+  paso 3 (tercer salto rechazado): expected 1 but was 2
+...
+$ echo $?
+100
+
+$ ezio validate add-v2-doble-salto --level V2
+[ezio] escenario jump_three_inputs_and_land ... FALLO exit 100
+[ezio] evidencia escrita: openspec/changes/add-v2-doble-salto/evidence/V2-002.json (failed)
+$ echo $?
+10
+
+$ ezio verify add-v2-doble-salto
+  V2  evidence/V2-002.json  FALLIDA
+[ezio] BLOQUEADO: V2: evidencia fallida
+$ echo $?
+10

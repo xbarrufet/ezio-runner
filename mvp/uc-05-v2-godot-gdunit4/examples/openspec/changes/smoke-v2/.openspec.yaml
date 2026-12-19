@@ -1,0 +1,11 @@
+# EJEMPLO ILUSTRATIVO (UC-05). Ruta en el juego: openspec/changes/smoke-v2/.openspec.yaml
+# Change de humo, se descarta. Lo crea `ezio change start smoke-v2 --workflow prototype`.
+# Se modela como Prototype sin specs (el plan no fija el workflow de smoke-v2: ver Notas del README).
+schema: spec-driven
+created: 2026-12-21
+goal: Probar la cadena validation.md -> hook -> Godot -> evidencia sobre el salto simple de baseline.
+skip_specs: true
+x-ezio:
+  workflow: prototype
+  branch: change/smoke-v2
+  base_revision: a1b2c3d
